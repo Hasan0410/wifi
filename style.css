@@ -1,55 +1,207 @@
-body {
-  height: 100vh;
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+
+:root {
+  --primary: #0ea5e9;
+  --primary-hover: #0284c7;
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --input-bg: rgba(0, 0, 0, 0.2);
+}
+
+* {
+  box-sizing: border-box;
   margin: 0;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+  padding: 0;
 }
 
-form {
-  border: dashed 2px #d1d5db;
-  padding: .5rem 2rem;
-  font: 16px sans-serif;
-}
-
-.internal {
+body {
+  min-height: 100vh;
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-gradient);
   display: flex;
-  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  padding: 20px;
 }
 
-.inputs {
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 3rem;
   width: 100%;
+  max-width: 480px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 2.5rem;
+  font-size: 0.95rem;
+}
+
+.qr-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.qr-frame {
+  background: white;
+  padding: 12px;
+  border-radius: 16px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.qr-frame:hover {
+  transform: scale(1.05) rotate(2deg);
+}
+
+.qr-frame img {
+  display: block;
+  width: 180px;
+  height: 180px;
+}
+
+.inputs-group {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 1rem;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.input-wrapper {
+  position: relative;
 }
 
 label {
-  display: flex;
-  flex-direction: column;
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  font-weight: 400;
 }
 
 input {
-  color: #374151;
-  font-family: monospace;
-  height: 38px;
-  padding: 0 16px;
-  border: 1px solid #d1d5db;
-  border-radius: 0.25rem;
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  color: white;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.2s ease;
 }
 
-button {
-  height: 2.5rem;
-  background-color: #0ea5e9;
-  color: #fff;
-  border-radius: 0.25rem;
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 36px;
+  background: none;
   border: none;
-  font-size: 1rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+  color: var(--text-main);
+}
+
+.print-btn {
+  width: 100%;
+  height: 3.5rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.print-btn:hover {
+  background: var(--primary-hover);
+  transform: scale(1.02);
+  box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.3);
+}
+
+.print-btn:active {
+  transform: scale(0.98);
 }
 
 @media print {
-  button {
+  body {
+    background: white;
+    padding: 0;
+    color: black;
+  }
+  .card {
+    box-shadow: none;
+    border: 2px dashed #ccc;
+    background: white;
+    backdrop-filter: none;
+    padding: 2rem;
+    transform: none !important;
+  }
+  .print-btn, .toggle-password, .subtitle {
     display: none;
   }
-}
+  h2 {
+    -webkit-text-fill-color: black;
+    margin-bottom: 2rem;
+  }
+  input {
+    border: none;
+    border-bottom: 1px solid #eee;
+    padding-left: 0;
+    color: black;
+    background: none;
+  }
+}

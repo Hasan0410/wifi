@@ -7,32 +7,38 @@
 
 </head>
 <body>
-<!-- partial:index.partial.html -->
-<form>
-  <h2>WiFi Login</h2>
-  <div class="internal">
-    <img width="164" src="https://api.qrserver.com/v1/create-qr-code/?size=164x164&data=todo">
+  <div class="card">
+    <form>
+      <h2>WiFi Card</h2>
+      <p class="subtitle">Generate a printable QR code for your guest network</p>
 
-    <div class="inputs">
-      <label>
-        Network name
-        <input class="ssid" placeholder="WiFi network name">
-      </label>
-      <label>
-        Password
-        <input class="password" placeholder="Password">
-      </label>
-    </div>
+      <div class="qr-container">
+        <div class="qr-frame">
+          <img width="164" src="https://api.qrserver.com/v1/create-qr-code/?size=164x164&data=WIFI:S:Network;P:Password;;" alt="WiFi QR Code">
+        </div>
+      </div>
+
+      <div class="inputs-group">
+        <div class="input-wrapper">
+          <label for="ssid">Network Name (SSID)</label>
+          <input type="text" id="ssid" class="ssid" placeholder="e.g. Home_Network" spellcheck="false">
+        </div>
+
+        <div class="input-wrapper password-wrapper">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="password" placeholder="••••••••" spellcheck="false">
+          <button type="button" class="toggle-password" aria-label="Toggle Password Visibility">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-icon"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="print-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>Print WiFi Card</span>
+      </button>
+    </form>
   </div>
-
-  <p>
-    📸 Point your phone's camera at the QR code to connect to WiFi
-  </p>
-
-  <button type="button">Print Wifi Card</button>
-</form>
-<!-- partial -->
-  <script  src="./script.js"></script>
-
+  <script src="./script.js"></script>
 </body>
 </html>
